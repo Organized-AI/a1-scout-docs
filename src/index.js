@@ -1,5 +1,5 @@
 // a1-scout-docs: public landing, docs and waitlist for A1 Scout at scout.organizedai.vip.
-// Pages are static assets. This Worker only answers /api/*.
+// Pages are static assets. This Worker only answers /api/* and /login.
 import { pairStart, pairInfo, pairApprove, pairPoll, evidence, profile, transcriptPut, transcriptsDelete } from "./connect.js";
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
@@ -57,6 +57,9 @@ async function exportList(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // The dashboard signs people in on its own address; no token ever passes through this public site.
+    if (url.pathname === "/login" && env.DASHBOARD_URL) return new Response(null, { status: 302, headers: {
+      location: new URL("/login", env.DASHBOARD_URL).toString(), "cache-control": "no-store", "referrer-policy": "no-referrer" } });
     if (url.pathname === "/api/health") return json({ ok: true, service: "a1-scout-docs" });
     if (url.pathname === "/api/config") return json({ survey_url: env.SURVEY_URL || null, gtm_id: env.GTM_ID || null }, 200, { "cache-control": "public, max-age=300" });
     if (url.pathname === "/api/waitlist" && req.method === "POST") return join(req, env);

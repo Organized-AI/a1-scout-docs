@@ -3,8 +3,8 @@
   "name": "a1-scout-docs",
   "main": "src/index.js",
   "compatibility_date": "2026-09-01",
-  // Public site. The Worker only handles /api/*; every page is a static asset.
-  "assets": { "directory": "./public", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" },
+  // Public site. The Worker only handles /api/* and /login; every page is a static asset.
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*", "/login"], "not_found_handling": "404-page" },
   "workers_dev": true,
   "routes": [{ "pattern": "scout.organizedai.vip", "custom_domain": true }],
   // Opt-in full transcripts from the connector, one prefix per workspace (src/connect.js).
@@ -15,6 +15,8 @@
     { "binding": "DB", "database_name": "a1-scout-waitlist", "database_id": "77f58d7b-6964-4659-a661-00251694092f" }
   ],
   "vars": {
+    // /login sends people to this private dashboard (repo a1-scout), which does its own sign-in.
+    "DASHBOARD_URL": "https://a1-scout.jordan-691.workers.dev",
     // Set these when ready; the page works without them.
     "SURVEY_URL": "",   // Typeform link shown after someone joins
     "GTM_ID": ""        // GTM-XXXXXXX; empty = no tag manager loaded
