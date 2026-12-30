@@ -35,6 +35,7 @@ header.top{display:flex;align-items:center;gap:14px;padding-block:18px;border-bo
 .wm{font:700 .82rem var(--mono);color:var(--sun);font-style:italic}
 .badge{font:700 .8rem var(--mono);border:1px solid var(--line);border-radius:7px;padding:4px 8px}
 header.top nav{margin-left:auto;display:flex;gap:8px}
+@media (max-width:640px){header.top{flex-wrap:wrap}header.top nav{margin-left:0;width:100%;flex-wrap:wrap}}
 .pill{font:600 .85rem var(--mono);text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px}
 .pill.sun{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
 
@@ -99,7 +100,7 @@ footer a{color:var(--muted)}
 <header class="top">
   <span class="mark" aria-hidden="true">OA</span><span class="wm">organized ai</span>
   <span class="badge">A1</span><strong style="font:800 1.2rem var(--mono)">Scout</strong>
-  <nav aria-label="Site"><a class="pill" href="#connect">Connect</a><a class="pill" href="/docs/">Docs</a><a class="pill sun" href="#join">Join the waitlist</a></nav>
+  <nav aria-label="Site"><a class="pill" href="#connect">Connect</a><a class="pill" href="/docs/">Docs</a><a class="pill" href="/login">Sign in</a><a class="pill sun" href="#join">Join the waitlist</a></nav>
 </header>
 
 <main>
